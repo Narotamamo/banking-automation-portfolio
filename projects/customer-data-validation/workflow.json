@@ -1,0 +1,237 @@
+{
+  "name": "Customer_Data_Validation_v1",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "validate-customers",
+        "httpMethod": "POST",
+        "responseMode": "lastNode"
+      },
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [200, 300],
+      "notes": "Entry point: POST CSV file or raw JSON customer array"
+    },
+    {
+      "parameters": {
+        "mode": "each",
+        "fileKey": "file"
+      },
+      "name": "Read CSV File",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [450, 300],
+      "notes": "Read uploaded CSV into memory"
+    },
+    {
+      "parameters": {
+        "operation": "fromFile",
+        "fileInput": "={{ $json.data }}",
+        "options": {
+          "includeEmptyRows": false
+        }
+      },
+      "name": "Parse CSV",
+      "type": "n8n-nodes-base.spreadsheetFile",
+      "typeVersion": 1,
+      "position": [700, 300],
+      "notes": "Convert raw CSV bytes into JSON items"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignment": [
+            {
+              "id": "1",
+              "name": "name",
+              "value": "={{ $json.name.trim().replace(/\\b\\w/g, c => c.toUpperCase()) }}"
+            },
+            {
+              "id": "2",
+              "name": "email",
+              "value": "={{ $json.email ? $json.email.trim().toLowerCase() : '' }}"
+            },
+            {
+              "id": "3",
+              "name": "phone",
+              "value": "={{ $json.phone ? $json.phone.replace(/[\\s\\-\\(\\)]/g, '').replace(/^62/, '0') : '' }}"
+            },
+            {
+              "id": "4",
+              "name": "city",
+              "value": "={{ $json.city ? $json.city.trim() : '' }}"
+            },
+            {
+              "id": "5",
+              "name": "source",
+              "value": "={{ $json.source || 'unknown' }}"
+            }
+          ]
+        }
+      },
+      "name": "Standardize Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [950, 300],
+      "notes": "Normalize name (Title Case), email (lowercase), phone (strip formatting)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "leftValue": "={{ $json.email.includes('@') && $json.email.includes('.') }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "name": "Email Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1200, 200],
+      "notes": "Basic email format check — Python script does deeper validation"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.phone }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "leftValue": "={{ /^08\\d{8,11}$/.test($json.phone) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "name": "Phone Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1200, 400],
+      "notes": "Validate Indonesian mobile number format 08XXXXXXXXXX"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "# Advanced validation + deduplication via Python\n# This node calls the Python scripts in the project directory\n\nimport subprocess\nimport json\nimport csv\nimport io\n\n# Write input items to temp CSV\nitems = _input.all()\nif not items:\n    return []\n\nrows = [item.json for item in items]\nfieldnames = list(rows[0].keys())\n\nbuffer = io.StringIO()\nwriter = csv.DictWriter(buffer, fieldnames=fieldnames)\nwriter.writeheader()\nwriter.writerows(rows)\n\nwith open('/tmp/n8n_customers_input.csv', 'w') as f:\n    f.write(buffer.getvalue())\n\n# Run pipeline\nresult = subprocess.run(\n    ['python3', 'run_pipeline.py', '/tmp/n8n_customers_input.csv', '/tmp/n8n_customers_output.csv'],\n    capture_output=True, text=True, cwd='/path/to/customer-data-validation'\n)\n\nif result.returncode != 0:\n    raise Exception(f'Pipeline error: {result.stderr}')\n\n# Read output\noutput_rows = []\nwith open('/tmp/n8n_customers_output.csv', newline='') as f:\n    reader = csv.DictReader(f)\n    output_rows = list(reader)\n\nreturn [{'json': row} for row in output_rows]\n"
+      },
+      "name": "Python Validation Pipeline",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1450, 300],
+      "notes": "Runs standardize → validate → deduplicate pipeline scripts"
+    },
+    {
+      "parameters": {
+        "itemsToAdd": "={{ $json }}",
+        "options": {
+          "includeHeaders": true
+        }
+      },
+      "name": "Write to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 2,
+      "position": [1700, 200],
+      "notes": "Append clean records to master customer sheet. Set sheetId in credentials."
+    },
+    {
+      "parameters": {
+        "itemsToAdd": "={{ $json }}",
+        "sheetName": "Audit Log",
+        "options": {}
+      },
+      "name": "Write Audit Log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 2,
+      "position": [1700, 400],
+      "notes": "All records (including flagged/removed) go to audit sheet"
+    },
+    {
+      "parameters": {
+        "fromEmail": "automation@yourcompany.com",
+        "toEmail": "={{ $env.REPORT_RECIPIENT_EMAIL }}",
+        "subject": "Customer Data Validation Report - {{ $now.toFormat('dd/MM/yyyy') }}",
+        "emailType": "html",
+        "message": "<h2>Validation Summary</h2><p>Pipeline selesai dijalankan pada {{ $now }}.</p><ul><li>Total input: {{ $json.total_input }}</li><li>Valid: {{ $json.valid_records }}</li><li>Invalid: {{ $json.invalid_records }}</li><li>Duplikat dihapus: {{ $json.exact_duplicates_removed }}</li><li>Final records: {{ $json.clean_output_count }}</li></ul><p>Detail lihat di Google Sheets.</p>"
+      },
+      "name": "Send Summary Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [1950, 300],
+      "notes": "Send validation summary to stakeholders"
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [{ "node": "Read CSV File", "type": "main", "index": 0 }]
+      ]
+    },
+    "Read CSV File": {
+      "main": [
+        [{ "node": "Parse CSV", "type": "main", "index": 0 }]
+      ]
+    },
+    "Parse CSV": {
+      "main": [
+        [{ "node": "Standardize Fields", "type": "main", "index": 0 }]
+      ]
+    },
+    "Standardize Fields": {
+      "main": [
+        [{ "node": "Python Validation Pipeline", "type": "main", "index": 0 }]
+      ]
+    },
+    "Python Validation Pipeline": {
+      "main": [
+        [
+          { "node": "Write to Google Sheets", "type": "main", "index": 0 },
+          { "node": "Write Audit Log", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Write to Google Sheets": {
+      "main": [
+        [{ "node": "Send Summary Email", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": ""
+  },
+  "staticData": null,
+  "tags": ["banking", "data-validation", "automation", "portfolio"],
+  "meta": {
+    "templateId": "customer-data-validation-v1",
+    "instanceId": "REPLACE_WITH_YOUR_INSTANCE_ID"
+  }
+}

@@ -1,0 +1,90 @@
+customer_id,name,email,phone,address,city,source,join_date
+CUS00001,Budi Santoso,budi.santoso@gmail.com,08121234567,Jl. Sudirman No. 12,Jakarta,database_export,2024-01-15
+CUS00002,SITI RAHAYU,siti.rahayu@yahoo.com,+6281234567890,Jl. Gatot Subroto 45,Surabaya,database_export,2024-02-10
+CUS00003,agus setiawan,agus.setiawan@hotmail.com,(021) 812-3456-78,Jl. Diponegoro 7,Bandung,google_sheets,2024-01-20
+CUS00004,Dewi Lestari,dewi.lestari@gmail.com,081987654321,Jl. Pemuda No. 3,Semarang,database_export,2024-03-05
+CUS00005,BAMBANG SUSANTO,bambang.susanto@perusahaan.co.id,08561234567,Jl. Ahmad Yani 22,Yogyakarta,manual_upload,2024-01-08
+CUS00006,rizky pratama,rizky.pratamagmail.com,085712345678,Jl. Merdeka No. 1,Medan,database_export,2024-02-28
+CUS00007,Nur Hidayah,nur.hidayah@yahoo.com,0812ABC1234,Jl. Pahlawan 18,Makassar,google_sheets,2024-03-12
+CUS00008,Ahmad Fauzi,ahmad.fauzi@gmail.com,081234,Jl. Veteran No. 9,Palembang,manual_upload,2024-01-30
+CUS00009,Rina Wati,rina.wati@outlook.com,082345678901,Jl. Imam Bonjol 5,Balikpapan,database_export,2024-02-14
+CUS00010,Dodi Kurniawan,dodi.kurniawan@gmail.com,083456789012,Jl. Sudirman No. 88,Jakarta,database_export,2024-03-22
+CUS00001,Budi Santoso,budi.santoso@gmail.com,08121234567,Jl. Sudirman No. 12,Jakarta,google_sheets,2024-01-15
+CUS00011,Mega Putri,mega.putri@,085678901234,Jl. Diponegoro 33,Bandung,google_sheets,2024-01-05
+CUS00012,HENDRA WIJAYA,hendra.wijaya@gmail.com,08678901234,Jl. Gatot Subroto 12,Surabaya,database_export,2024-02-20
+CUS00013,lina marlina,lina.marlina@yahoo.co.id,087890123456,Jl. Ahmad Yani 55,Yogyakarta,manual_upload,2024-03-01
+CUS00014,Faisal Hasan,faisal.hasan@company.com,088901234567,Jl. Pemuda No. 7,Semarang,database_export,2024-01-25
+CUS00015,YANTI SUSANTI,yanti.susanti@gmail.com,089012345678,Jl. Merdeka No. 4,Medan,google_sheets,2024-02-08
+CUS00016,surya dharma,surya.dharma@gmail.com,081123456789,Jl. Pahlawan 2,Makassar,database_export,2024-03-18
+CUS00017,Tuti Alawiyah,tuti.alawiyah@hotmail.com,08@123456789,Jl. Veteran No. 15,Palembang,manual_upload,2024-01-12
+CUS00018,Ricky Firmansyah,ricky.firmansyah@gmail.com,083234567890,Jl. Imam Bonjol 11,Balikpapan,google_sheets,2024-02-25
+CUS00019,DIANA SARI,diana.sari@yahoo.com,084345678901,Jl. Sudirman No. 66,Jakarta,database_export,2024-03-08
+CUS00020,andi pratama,andi.pratama@gmail.com,085456789012,Jl. Diponegoro 20,Bandung,database_export,2024-01-18
+CUS00021,Sri Mulyani,sri.mulyani@kemenkeu.go.id,086567890123,Jl. Gatot Subroto 88,Jakarta,manual_upload,2024-02-15
+CUS00022,BUDI HARTONO,budi.hartono@gmail.com,087678901234,Jl. Ahmad Yani 10,Surabaya,google_sheets,2024-03-25
+CUS00023,wahyu setiaji,wahyu.setiaji@outlook.com,088789012345,Jl. Pemuda No. 12,Semarang,database_export,2024-01-02
+CUS00024,Fitri Handayani,fitri.handayani@gmail.com,089890123456,Jl. Merdeka No. 8,Yogyakarta,database_export,2024-02-05
+CUS00025,AHMAD DAHLAN,ahmad.dahlan@,081901234567,Jl. Pahlawan 30,Medan,manual_upload,2024-03-15
+CUS00026,indah permata,indah.permata@gmail.com,082012345678,Jl. Veteran No. 20,Makassar,google_sheets,2024-01-22
+CUS00027,Prasetyo Nugroho,prasetyo.nugroho@perusahaan.id,083123456789,Jl. Imam Bonjol 25,Palembang,database_export,2024-02-18
+CUS00028,RENI OKTAVIA,reni.oktavia@yahoo.com,084234567890,Jl. Sudirman No. 34,Balikpapan,database_export,2024-03-28
+CUS00029,hendra kurniawan,hendra.kurniawan@gmail.com,085345678901,Jl. Diponegoro 8,Jakarta,manual_upload,2024-01-09
+CUS00030,Novi Anggraini,novi.anggraini@gmail.com,086456789012,Jl. Gatot Subroto 60,Bandung,google_sheets,2024-02-22
+CUS00003,Agus Setiawan,agus.setiawan@hotmail.com,082156789012,Jl. Diponegoro 7,Bandung,manual_upload,2024-01-20
+CUS00031,DIAN KUSUMA,dian.kusuma@gmail.com,087567890123,Jl. Ahmad Yani 40,Surabaya,database_export,2024-03-02
+CUS00032,susilo bambang,susilo.bambang@yahoo.co.id,088678901234,Jl. Pemuda No. 18,Semarang,database_export,2024-01-16
+CUS00033,Maya Sartika,maya.sartika@gmail.com,089789012345,Jl. Merdeka No. 14,Yogyakarta,manual_upload,2024-02-12
+CUS00034,FAJAR NUGRAHA,fajar.nugraha@hotmail.com,081890123456,Jl. Pahlawan 45,Medan,google_sheets,2024-03-20
+CUS00035,esti wulandari,esti.wulandari@gmail.com,082901234567,Jl. Veteran No. 28,Makassar,database_export,2024-01-26
+CUS00036,Gunawan Santoso,gunawan.santoso@company.co.id,084012345678,Jl. Imam Bonjol 38,Palembang,database_export,2024-02-28
+CUS00037,LAILA FITRI,laila.fitri@gmail.com,,Jl. Sudirman No. 50,Balikpapan,manual_upload,2024-03-10
+CUS00038,putra mandiri,putra.mandiri@yahoo.com,082123456789,Jl. Diponegoro 15,Jakarta,google_sheets,2024-01-04
+CUS00039,Kartika Dewi,kartika.dewi@gmail.com,085234567890,Jl. Gatot Subroto 72,Bandung,database_export,2024-02-02
+CUS00040,HADI SANTOSO,hadi.santoso@gmail.com,086345678901,Jl. Ahmad Yani 25,Surabaya,database_export,2024-03-14
+CUS00041,wawan kurniawan,wawan.kurniawan@outlook.com,087456789012,Jl. Pemuda No. 24,Semarang,manual_upload,2024-01-28
+CUS00042,Ratna Sari,ratna.sari@yahoo.co.id,088567890123,Jl. Merdeka No. 20,Yogyakarta,google_sheets,2024-02-16
+CUS00043,BUDIMAN HALIM,budiman.halim@gmail.com,089678901234,Jl. Pahlawan 55,Medan,database_export,2024-03-24
+CUS00044,nuraini hasibuan,nuraini.hasibuan@gmail.com,081789012345,Jl. Veteran No. 35,Makassar,database_export,2024-01-11
+CUS00045,Prasetyo Nugroho,prasetyo.nugroho@perusahaan.id,083123456789,Jl. Imam Bonjol 25,Palembang,google_sheets,2024-02-18
+CUS00046,YULIANA PUTRI,yuliana.putri@hotmail.com,082890123456,Jl. Sudirman No. 70,Balikpapan,manual_upload,2024-03-06
+CUS00047,supriadi rahman,supriadi.rahman@gmail.com,083901234567,Jl. Diponegoro 22,Jakarta,database_export,2024-01-19
+CUS00048,Endang Susilowati,endang.susilowati@yahoo.com,084012345679,Jl. Gatot Subroto 85,Bandung,google_sheets,2024-02-24
+CUS00049,HENDRA GUNAWAN,hendra.gunawan@gmail.com,08512345678,Jl. Ahmad Yani 58,Surabaya,database_export,2024-03-30
+CUS00050,mila rosita,mila.rosita@gmail.com,086123456790,Jl. Pemuda No. 30,Semarang,manual_upload,2024-01-07
+CUS00051,Taufik Hidayat,taufik.hidayat@perusahaan.com,087234567891,Jl. Merdeka No. 26,Yogyakarta,database_export,2024-02-09
+CUS00052,SARI DEWI,sari.dewi@yahoo.co.id,088345678902,Jl. Pahlawan 65,Medan,google_sheets,2024-03-16
+CUS00053,irfan hakim,irfan.hakim@gmail.com,089456789013,Jl. Veteran No. 42,Makassar,database_export,2024-01-23
+CUS00054,Lestari Ningrum,lestari.ningrum@outlook.com,081567890124,Jl. Imam Bonjol 50,Palembang,manual_upload,2024-02-19
+CUS00055,DODI KURNIAWAN,dodi.kurniawan@gmail.com,083456789012,Jl. Sudirman No. 88,Jakarta,google_sheets,2024-03-22
+CUS00056,yunita rahayu,yunita.rahayu@gmail.com,082678901235,Jl. Diponegoro 29,Bandung,database_export,2024-01-14
+CUS00057,Bayu Setiawan,bayu.setiawan@hotmail.com,083789012346,Jl. Gatot Subroto 95,Surabaya,database_export,2024-02-26
+CUS00058,CITRA LESTARI,citra.lestari@gmail.com,084890123457,Jl. Ahmad Yani 72,Semarang,manual_upload,2024-03-04
+CUS00059,danu prasetyo,danu.prasetyo@yahoo.com,085901234568,Jl. Pemuda No. 36,Yogyakarta,google_sheets,2024-01-21
+CUS00060,Eko Wahyudi,eko.wahyudi@gmail.com,087012345679,Jl. Merdeka No. 32,Medan,database_export,2024-02-07
+CUS00006,Rizky Pratama,rizky.pratama@gmail.com,085712345678,Jl. Merdeka No. 1,Medan,manual_upload,2024-02-28
+CUS00061,FENI ANDRIANI,feni.andriani@yahoo.co.id,088123456790,Jl. Pahlawan 75,Makassar,database_export,2024-03-12
+CUS00062,galih saputra,galih.saputra@gmail.com,089234567801,Jl. Veteran No. 48,Palembang,manual_upload,2024-01-17
+CUS00063,Hasna Fauziah,hasna.fauziah@gmail.com,081345678912,Jl. Imam Bonjol 62,Balikpapan,google_sheets,2024-02-21
+CUS00064,IRWAN SYAH,irwan.syah@hotmail.com,082456789023,Jl. Sudirman No. 92,Jakarta,database_export,2024-03-26
+CUS00065,joko santoso,joko.santoso@perusahaan.co.id,083567890134,Jl. Diponegoro 36,Bandung,database_export,2024-01-03
+CUS00066,Kirana Wulandari,kirana.wulandari@yahoo.com,084678901245,Jl. Gatot Subroto 108,Surabaya,manual_upload,2024-02-13
+CUS00067,LUKMAN HAKIM,lukman.hakim@gmail.com,085789012356,Jl. Ahmad Yani 85,Semarang,google_sheets,2024-03-18
+CUS00068,marini suharto,marini.suharto@gmail.com,086890123467,Jl. Pemuda No. 42,Yogyakarta,database_export,2024-01-27
+CUS00069,Nadia Putri,nadia.putri@outlook.com,087901234578,Jl. Merdeka No. 38,Medan,database_export,2024-02-04
+CUS00070,OKTAVIA SARI,oktavia.sari@yahoo.co.id,089012345689,Jl. Pahlawan 88,Makassar,manual_upload,2024-03-08
+CUS00071,purnama sejati,purnama.sejati@gmail.com,081123456790,Jl. Veteran No. 55,Palembang,google_sheets,2024-01-13
+CUS00072,Qonita Zahira,qonita.zahira@gmail.com,082234567801,Jl. Imam Bonjol 75,Balikpapan,database_export,2024-02-17
+CUS00073,RUDI HARTANTO,rudi.hartanto@hotmail.com,083345678912,Jl. Sudirman No. 110,Jakarta,database_export,2024-03-22
+CUS00074,siska melinda,siska.melinda@yahoo.com,084456789023,Jl. Diponegoro 43,Bandung,manual_upload,2024-01-08
+CUS00075,Tono Prasetyo,tono.prasetyo@gmail.com,085567890134,Jl. Gatot Subroto 120,Surabaya,google_sheets,2024-02-23
+CUS00076,ULFAH RAHMAN,ulfah.rahman@gmail.com,086678901245,Jl. Ahmad Yani 95,Semarang,database_export,2024-03-28
+CUS00077,vina oktaviana,vina.oktaviana@perusahaan.id,087789012356,Jl. Pemuda No. 48,Yogyakarta,database_export,2024-01-24
+CUS00078,Widodo Santoso,widodo.santoso@yahoo.co.id,088890123467,Jl. Merdeka No. 44,Medan,manual_upload,2024-02-06
+CUS00079,XENA PUTRI,xena.putri@gmail.com,089901234578,Jl. Pahlawan 98,Makassar,google_sheets,2024-03-14
+CUS00080,yoga prabowo,yoga.prabowo@gmail.com,,Jl. Veteran No. 60,Palembang,database_export,2024-01-29
+CUS00081,Zulfa Nadhira,zulfa.nadhira@outlook.com,081012345689,Jl. Imam Bonjol 88,Balikpapan,database_export,2024-02-11
+CUS00022,Budi Hartono,budi.hartono@gmail.com,087678901234,Jl. Ahmad Yani 10,Surabaya,database_export,2024-03-25
+CUS00082,ahmad fauzan,ahmad.fauzan@gmail.com,082123456790,Jl. Sudirman No. 125,Jakarta,manual_upload,2024-03-19
+CUS00083,Bella Novitasari,bella.novitasari@yahoo.com,083234567801,Jl. Diponegoro 50,Bandung,google_sheets,2024-01-06
+CUS00084,CAHYO PURNOMO,cahyo.purnomo@hotmail.com,08434567891,Jl. Gatot Subroto 135,Surabaya,database_export,2024-02-27
+CUS00085,devi anggraeni,devi.anggraeni@gmail.com,08545678902,Jl. Ahmad Yani 108,Semarang,database_export,2024-03-05
